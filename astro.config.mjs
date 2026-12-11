@@ -1,9 +1,8 @@
 import { defineConfig } from "astro/config";
 
-// When the custom domain is bought: change `site` to it and add public/CNAME
-// containing just the domain. Every path stays the same, so App Store URLs
-// only change host once.
+// Custom domain: DNS on Cloudflare (DNS only, not proxied), domain set in the
+// repo's Settings > Pages. App Store URLs point at paths under this host.
 export default defineConfig({
-  site: "https://timothytaymusic.github.io",
+  site: "https://timothytay.dev",
   trailingSlash: "ignore",
 });
