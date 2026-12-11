@@ -1,0 +1,22 @@
+---
+import Base from "../../../layouts/Base.astro";
+const email = "taylexuantimothy+incomeappfeedback@gmail.com";
+---
+<Base title="Support · SG Tax Tracker">
+  <p class="muted"><a href="/apps/sg-tax-tracker/">SG Tax Tracker</a></p>
+  <h1>Support</h1>
+  <p>
+    Spotted a figure that looks wrong, a tax rule that has changed, or a bug? In the iPhone app, shake your phone on the
+    screen in question (or go to Settings › Report a problem). It prepares an email with a screenshot.
+  </p>
+  <p>
+    Or email <a href={`mailto:${email}`}>{email}</a>. If a figure looks wrong, say what you expected (for example the
+    amount on your IRAS Notice of Assessment).
+  </p>
+
+  <h2>Common questions</h2>
+  <p><strong>Is my data uploaded?</strong> No. See the <a href="/apps/sg-tax-tracker/privacy">Privacy Policy</a>.</p>
+  <p><strong>Moving to a new phone?</strong> Settings › Back up to Files, then Restore from a backup on the new phone.</p>
+  <p><strong>Which years are covered?</strong> Year of Assessment 2026 and 2027. Choose the year in Settings.</p>
+  <p><strong>Is this official?</strong> No. SG Tax Tracker is independent and not affiliated with IRAS. Its figures are estimates for planning.</p>
+</Base>

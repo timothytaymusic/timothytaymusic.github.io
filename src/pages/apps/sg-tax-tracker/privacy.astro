@@ -1,0 +1,76 @@
+---
+import Base from "../../../layouts/Base.astro";
+// Referenced by the App Store listing. Keep it true to the app: if the app starts
+// sending anything anywhere, this page changes before that version ships.
+// Source of truth for wording: income-tax-tracker repo, src/app/privacy/page.tsx.
+const email = "taylexuantimothy+incomeappfeedback@gmail.com";
+---
+<Base title="Privacy Policy · SG Tax Tracker">
+  <p class="muted"><a href="/apps/sg-tax-tracker/">SG Tax Tracker</a></p>
+  <h1>Privacy Policy</h1>
+  <p class="muted">Last updated 8 December 2026. Covers the SG Tax Tracker iPhone app and its website.</p>
+
+  <h2>The short version</h2>
+  <p>
+    <strong>We do not collect personal information.</strong> Your income, reliefs and tax figures stay on your device. There
+    are no accounts, no in-app analytics, no ads and no tracking.
+  </p>
+  <p>
+    The only information we receive is what you choose to send us in a problem report or email. We use it for bug analysis
+    and to understand how people move through the app (user journeys) so we can improve it. It is never sold, never used for
+    advertising and never shared with anyone else.
+  </p>
+
+  <h2>What stays on your device</h2>
+  <p>
+    Everything you enter (income, profile, reliefs, plans, bill checks) is stored only on your device: in the app's storage on
+    iPhone, or in your browser's local storage on the website. Backups you export are files you keep; the app and site never
+    upload them. Deleting the app, or using “Erase all data”, removes it.
+  </p>
+
+  <h2>Scanning documents</h2>
+  <p>
+    <strong>iPhone app:</strong> payslips, IR8A forms and Notices of Assessment are read on your iPhone with Apple's on-device
+    text recognition and, where available, Apple Intelligence running on the device. Nothing is uploaded.
+  </p>
+  <p>
+    <strong>Website:</strong> the optional “Import from a document” sends the file you pick, after you tick a consent box, to
+    Google's Gemini service to read the figures. It is not stored by the website. Google's own terms apply to that request.
+    Nothing else on the website leaves your browser.
+  </p>
+
+  <h2>Feedback you send</h2>
+  <p>
+    “Report a problem” (or shaking your iPhone) prepares an email in your own mail app. Nothing is sent until you press Send
+    there. If you send it, we receive: your email address, your message and screenshot, basic app and device details (app
+    version, iOS version, the selected Year of Assessment), the last few screens you visited in the app (screen names only, no
+    figures), and your income and reliefs only if you switched on “Include my figures”.
+  </p>
+  <p>
+    We use reports to reply to you, analyse and fix bugs, and understand user journeys to improve the app. We keep them only
+    as long as that takes, and delete a report, or everything you have sent, on request to the address below.
+  </p>
+
+  <h2>Permissions the app asks for</h2>
+  <ul>
+    <li>Camera and photos: only when you scan a document</li>
+    <li>Face ID: only if you turn on the app lock</li>
+    <li>Notifications: only if you turn on the December top-up reminders, which are scheduled on the device</li>
+    <li>Motion: to notice a shake for “Report a problem”; readings never leave the device</li>
+  </ul>
+
+  <h2>Hosting</h2>
+  <p>
+    This page and the SG Tax Tracker website are served by hosting providers that, like any web server, may keep standard
+    request logs (such as IP address and time) for security and reliability. The iPhone app does not contact any server.
+  </p>
+
+  <h2>Not tax advice, not IRAS</h2>
+  <p>
+    SG Tax Tracker is an independent estimator. It is not affiliated with or endorsed by IRAS or any Singapore government
+    agency. Check your figures against IRAS before filing.
+  </p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy: <a href={`mailto:${email}`}>{email}</a></p>
+</Base>

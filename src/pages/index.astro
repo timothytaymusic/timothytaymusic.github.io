@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Timothy Tay">
+  <h1>Hi, I'm Timothy.</h1>
+  <p>
+    I build small, practical apps that keep your data on your device. This is where they live, along with their privacy
+    and support pages.
+  </p>
+  <p>
+    Say hello on <a href="https://www.linkedin.com/in/taylexuantimothy/" rel="me">LinkedIn</a>.
+  </p>
+
+  <h2 id="apps">Apps</h2>
+  <a class="app" href="/apps/sg-tax-tracker/">
+    <img src="/apps/sg-tax-tracker/icon.png" alt="" width="64" height="64" />
+    <div>
+      <strong>SG Tax Tracker</strong>
+      <span class="muted">Singapore income tax and reliefs, worked out on your iPhone. In App Review.</span>
+    </div>
+  </a>
+</Base>
+
+<style>
+  .app {
+    display: flex; gap: 16px; align-items: center;
+    padding: 16px; border: 1px solid var(--line); border-radius: 16px;
+    color: var(--ink);
+  }
+  .app:hover { text-decoration: none; border-color: var(--accent); }
+  .app img { border-radius: 14px; flex: none; }
+  .app div { display: flex; flex-direction: column; }
+</style>
