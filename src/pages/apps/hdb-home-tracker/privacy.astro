@@ -1,0 +1,74 @@
+---
+import Base from "../../../layouts/Base.astro";
+// Referenced by the App Store and Google Play listings, and linked from the app's Profile screen.
+// Source of truth for wording: sg-hdb-tracker repo, docs/release-privacy.md.
+const email = "taylexuantimothy+hdbhomefeedback@gmail.com";
+---
+<Base title="Privacy Policy · HDB Home Tracker">
+  <p class="muted"><a href="/apps/hdb-home-tracker/">HDB Home Tracker</a></p>
+  <h1>Privacy Policy</h1>
+  <p class="muted">Effective 22 December 2026. Covers the HDB Home Tracker iPhone and Android apps.</p>
+  <p>HDB Home Tracker is run by Timothy Tay ("we"). It is an independent app, not affiliated with HDB, the CPF Board or any government agency.</p>
+
+  <h2>In short</h2>
+  <ul>
+    <li>Your plan is stored on your phone. There is no account.</li>
+    <li>It reaches our server only if you share it with an invite code. It is stored there encrypted and deleted once used, or after 24 hours.</li>
+    <li>We don't use ads, analytics or tracking, and we don't sell your data.</li>
+  </ul>
+
+  <h2>What you enter</h2>
+  <p>To work out your plan, the app stores what you type in:</p>
+  <ul>
+    <li>names, ages, citizenship and roles of the people buying</li>
+    <li>household details, such as children, whether you are expecting, and whether anyone is studying or in National Service</li>
+    <li>income, CPF, cash, loan and price figures</li>
+    <li>your parents' postal code and your flat's address or unit</li>
+    <li>your applications, queue numbers, key dates and ticked tasks</li>
+  </ul>
+  <p>This stays on your phone unless you share it. The app keeps it out of your phone's iCloud or Google backup, so it won't move to a new phone by itself: share it to the new phone first.</p>
+
+  <h2>Sharing with an invite code</h2>
+  <p>When you tap "Get invite code", the app sends a copy of your plan to our server so the other person can fetch it.</p>
+  <ul>
+    <li><strong>What is sent:</strong> your plan, including your name. Everyone's income and CPF are left out unless you switch them on. Other money details, such as cash, loan and prices, are included.</li>
+    <li><strong>How it is protected:</strong> it is encrypted on its way to us and while stored. Our server handles it unencrypted for a moment when storing it and when handing it over. We don't read it or record its contents.</li>
+    <li><strong>How long we keep it:</strong> it is deleted when the code is used. Unused codes stop working after 24 hours, and the plan is deleted within about an hour after that. An encrypted copy stays in our hosting provider's database backups for up to 30 days.</li>
+    <li><strong>Who can get it:</strong> anyone who has the code before it is used. Send it only to people you trust.</li>
+  </ul>
+
+  <h2>Sharing with a link</h2>
+  <p>If you share a link instead, nothing goes to our server. The whole plan is inside the link and is not encrypted, so anyone who sees the message can read it, including income and CPF if you switched them on. The messaging app you choose handles it under its own privacy policy.</p>
+
+  <h2>Looking up an address</h2>
+  <p>To work out distances, the app passes the postal code or address you typed to your phone's own address lookup, provided by Apple or Google. Android may ask for location permission first. We don't read, store or receive your phone's location.</p>
+
+  <h2>Technical records</h2>
+  <p>When the app contacts our server, the server checks your IP address to limit attempts to guess codes. We don't keep a log of requests or IP addresses. If something goes wrong, we keep an error record for up to 7 days. It may include technical details of that request, but never your plan or your code.</p>
+
+  <h2>Who else is involved</h2>
+  <p>Cloudflare hosts our server and processes data for us. The database is in the Asia-Pacific region, but Cloudflare may process requests and error records outside Singapore. We share your data with no one else, unless the law requires it.</p>
+  <p>This web page is hosted by GitHub, which may keep standard request logs, such as IP address and time.</p>
+
+  <h2>Links to other sites</h2>
+  <p>The app links to sites such as HDB, CPF and MyNiceHome. Their own privacy policies apply there.</p>
+
+  <h2>Information about other people</h2>
+  <p>Your plan may include details of your partner, parents or co-buyers. Please make sure they are happy for you to enter and share them.</p>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li>Change your details at any time in Profile.</li>
+    <li>Delete everything on your phone with Profile → Start over, or by deleting the app.</li>
+    <li>To see, correct or delete data we hold, or to withdraw consent, contact us. We can't look up a plan without its code, so include it.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>The app is for people buying a home. It is not aimed at children.</p>
+
+  <h2>Changes</h2>
+  <p>If we change this policy, we will update this page and its date. We will tell you in the app before a change that affects how your data is used.</p>
+
+  <h2>Contact</h2>
+  <p>Data protection officer: Timothy Tay, <a href={`mailto:${email}`}>{email}</a>. If you're in Singapore and not satisfied with our reply, you can contact the Personal Data Protection Commission at <a href="https://www.pdpc.gov.sg">pdpc.gov.sg</a>.</p>
+</Base>
