@@ -1,0 +1,20 @@
+---
+import Base from "../../../layouts/Base.astro";
+const email = "taylexuantimothy+hdbhomefeedback@gmail.com";
+---
+<Base title="Support · HDB Home Tracker">
+  <p class="muted"><a href="/apps/hdb-home-tracker/">HDB Home Tracker</a></p>
+  <h1>Support</h1>
+  <p>
+    Spotted a figure that looks wrong, a rule that has changed, or a bug? Email <a href={`mailto:${email}`}>{email}</a>.
+    Say which screen you were on and what you expected to see.
+  </p>
+
+  <h2>Common questions</h2>
+  <p><strong>Is my data uploaded?</strong> Only if you share your plan with an invite code. See the <a href="/apps/hdb-home-tracker/privacy">Privacy Policy</a>.</p>
+  <p><strong>How do I share my plan?</strong> Profile › Share with household › Get invite code. The code works once and expires after 24 hours. Income and CPF are left out unless you switch them on.</p>
+  <p><strong>Someone sent me a code. Where does it go?</strong> Profile › Import a shared plan.</p>
+  <p><strong>Moving to a new phone?</strong> Share the plan from the old phone with income and CPF switched on, then import it on the new one. When asked which one you are, pick the person marked “sent this”, and type your name again in Profile. The plan is not in your phone's iCloud or Google backup.</p>
+  <p><strong>How do I delete everything?</strong> Profile › Start over, or delete the app.</p>
+  <p><strong>Is this official?</strong> No. HDB Home Tracker is independent and not affiliated with HDB, the CPF Board or any government agency. Your HFE letter is always the authority.</p>
+</Base>
