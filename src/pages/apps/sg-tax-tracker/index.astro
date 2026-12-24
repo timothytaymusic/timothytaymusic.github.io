@@ -1,34 +1,175 @@
 ---
 import Base from "../../../layouts/Base.astro";
+import Phone from "../../../components/Phone.astro";
+const store = "https://apps.apple.com/sg/app/id6845372264";
+const screens = "/apps/sg-tax-tracker/screens";
+// Bar heights for the hero artwork, taken from the app icon's tax bands
+const bars = [22, 30, 26, 38, 34, 46, 42, 55, 50, 63, 58, 72];
 ---
-<Base title="SG Tax Tracker" description="Singapore income tax and reliefs, worked out on your iPhone.">
-  <img class="icon" src="/apps/sg-tax-tracker/icon.png" alt="SG Tax Tracker app icon" width="96" height="96" />
-  <h1>SG Tax Tracker</h1>
-  <p>
-    Work out your Singapore income tax for YA2026 and YA2027, find the reliefs you qualify for, and see how much SRS or
-    CPF top-ups would save before 31 December. Everything stays on your iPhone: no account, no ads, no tracking.
-  </p>
-  <p class="muted">Currently in App Review. The App Store link will appear here once it is approved.</p>
+<Base
+  wide
+  title="SG Tax Tracker: Singapore income tax and reliefs on iPhone"
+  description="Work out your Singapore income tax for YA2026 and YA2027, find the reliefs you qualify for, and see what an SRS or CPF top-up would save. Free, and private to your iPhone."
+>
+  <section class="hero">
+    <div class="bars" aria-hidden="true">{bars.map((h) => <i style={`height:${h}%`} />)}</div>
+    <div class="wrap">
+      <div class="copy">
+        <img class="icon" src="/apps/sg-tax-tracker/icon.png" alt="" width="72" height="72" />
+        <p class="name">SG Tax Tracker</p>
+        <h1>Know your tax bill before IRAS sends it.</h1>
+        <p class="lead">
+          Work out your Singapore income tax, find the reliefs you qualify for, and see what a top-up would save while
+          there is still time to make one.
+        </p>
+        <a class="button" href={store}>Download on the App Store</a>
+        <p class="fine">Free. For iPhone with iOS 26 or later.</p>
+      </div>
+      <div class="shot">
+        <Phone eager src={`${screens}/summary`} alt="Summary screen: tax payable of $4,684 for YA2027, a 3.8% effective rate, and up to $1,593 to save with year-end top-ups." />
+      </div>
+    </div>
+  </section>
 
-  <h2>What it does</h2>
-  <ul>
-    <li>Live tax estimate with CPF and Earned Income Relief worked out for you</li>
-    <li>Quick yes/no questions to find every relief you can claim</li>
-    <li>Smart suggestion for SRS and CPF top-ups, and a Tax Target Advisor</li>
-    <li>Scan your Notice of Assessment on the device to check IRAS's bill</li>
-  </ul>
+  <section class="wrap feature">
+    <div class="copy">
+      <h2>Find every relief</h2>
+      <p>
+        Answer short yes/no questions on parents, children, NSman, SRS, CPF top-ups, donations and more. The total
+        updates as you go, and CPF and Earned Income Relief are filled in for you.
+      </p>
+      <p>Have last year's Notice of Assessment? Scan it to pre-fill the reliefs you already get.</p>
+    </div>
+    <div class="shot">
+      <Phone src={`${screens}/reliefs`} alt="Reliefs screen: $1,035 saved by reliefs so far, above yes/no questions about SRS and CPF top-ups." />
+    </div>
+  </section>
 
-  <h2>Help and policies</h2>
-  <ul>
-    <li><a href="/apps/sg-tax-tracker/support">Support</a></li>
-    <li><a href="/apps/sg-tax-tracker/privacy">Privacy Policy</a></li>
-  </ul>
-  <p class="muted">
-    SG Tax Tracker is an independent estimator. It is not affiliated with IRAS or any Singapore government agency, and it is
-    not tax advice.
+  <section class="tint">
+    <div class="wrap plan">
+      <div class="copy">
+        <h2>See what to put away, and when to stop</h2>
+        <p>
+          A dollar into SRS or CPF saves the most while it comes off your highest tax band. After that, each dollar saves
+          less. The app finds that point for you.
+        </p>
+      </div>
+      <figure>
+        <Phone src={`${screens}/plan`} alt="Plan screen: putting $11,600 into SRS brings tax down from $4,684 to $3,350, saving $1,334." />
+        <figcaption>
+          <strong>Smart suggestion</strong>
+          The top-up that takes you to the bottom of your current tax band.
+        </figcaption>
+      </figure>
+      <figure>
+        <Phone src={`${screens}/advisor`} alt="Tax Target Advisor screen: a target of $3,500 tax, the $1,184 reduction needed, and the first way to reach it." />
+        <figcaption>
+          <strong>Tax Target Advisor</strong>
+          Name the bill you want and see the ways to get there.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap feature">
+    <div class="copy">
+      <h2>Check the bill when it arrives</h2>
+      <p>
+        Scan your Notice of Assessment or type in the figure. The app shows how far it is from your own estimate, which
+        reliefs may be missing, and the last day to ask for a change.
+      </p>
+    </div>
+    <div class="shot">
+      <Phone src={`${screens}/bill`} alt="Check my tax bill screen: IRAS bills $1,035 more than the app, the last day to amend is 3 June 2026, and Parent Relief may be missing." />
+    </div>
+  </section>
+
+  <section class="wrap more">
+    <h2>Also in the app</h2>
+    <dl>
+      <div><dt>Payslip and IR8A scan</dt><dd>Fill in your income from a photo or PDF.</dd></div>
+      <div><dt>Year-end reminders</dt><dd>A nudge in December, before SRS and CPF top-ups close for the year.</dd></div>
+      <div><dt>SRS round trip</dt><dd>Tax saved now, next to the tax when you withdraw.</dd></div>
+      <div><dt>Future us</dt><dd>Getting married? See who should claim which relief.</dd></div>
+      <div><dt>Filing-day sheet</dt><dd>Your figures on one PDF for when you file.</dd></div>
+      <div><dt>YA2026 and YA2027</dt><dd>Switch years and every screen follows. YA2027 is indicative until Budget 2027.</dd></div>
+    </dl>
+  </section>
+
+  <section class="private">
+    <div class="wrap">
+      <h2>Your figures stay on your iPhone</h2>
+      <p>
+        No account, no ads, no tracking. Documents are read on the device and never uploaded. Lock the app with Face ID,
+        and back up to Files when you change phones.
+      </p>
+      <a class="button" href={store}>Download on the App Store</a>
+      <p class="links">
+        <a href="/apps/sg-tax-tracker/privacy">Privacy Policy</a>
+        <a href="/apps/sg-tax-tracker/support">Support</a>
+      </p>
+    </div>
+  </section>
+
+  <p class="wrap muted note">
+    Screenshots use made-up figures. SG Tax Tracker is an independent estimator. It is not affiliated with IRAS or any
+    Singapore government agency, and it is not tax advice.
   </p>
 </Base>
 
 <style>
-  .icon { border-radius: 22px; margin-top: 8px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+  h1, h2 { text-wrap: balance; letter-spacing: -0.025em; }
+  h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.12; margin: 0 0 16px; }
+  .copy p { max-width: 46ch; font-size: 1.0625rem; margin: 0 0 14px; }
+
+  .button {
+    display: inline-block; padding: 14px 26px; border-radius: 999px;
+    background: #fff; color: #04432f; font-weight: 600;
+  }
+  .button:hover { background: #d5f5e6; text-decoration: none; }
+  .button:focus-visible, .private a:focus-visible { outline: 3px solid #6ee7b7; outline-offset: 3px; }
+
+  .hero, .private { background: #04432f; color: #fff; }
+  .hero p, .private p { color: #d3ebe0; }
+  .hero { position: relative; overflow: hidden; }
+  .hero .wrap { position: relative; display: grid; gap: 40px; padding-top: 48px; }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 3.9rem); line-height: 1.04; margin: 0 0 18px; }
+  .icon { display: block; border-radius: 17px; }
+  .hero .name { margin: 14px 0 22px; font-weight: 600; color: #fff; }
+  .hero .lead { font-size: 1.1875rem; margin-bottom: 26px; }
+  .hero .fine { font-size: 0.9rem; margin: 14px 0 0; }
+  /* The phone runs off the bottom edge of the hero */
+  .hero .shot { height: 440px; }
+  .bars { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 1.4%; }
+  .bars i { flex: 1; border-radius: 14px 14px 0 0; background: #0b7a56; opacity: 0.32; }
+
+  .shot { display: flex; justify-content: center; }
+  .feature { display: grid; gap: 36px; align-items: center; padding-top: 80px; padding-bottom: 80px; }
+
+  .tint { background: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+  .plan { display: grid; gap: 44px; padding-top: 80px; padding-bottom: 80px; }
+  figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+  figcaption { max-width: 300px; margin-top: 20px; color: var(--muted); }
+  figcaption strong { display: block; color: var(--ink); }
+
+  .more { padding-top: 16px; padding-bottom: 88px; }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 40px; margin: 12px 0 0; }
+  dl div { padding: 18px 0; border-top: 1px solid var(--line); }
+  dt { font-weight: 600; }
+  dd { margin: 2px 0 0; color: var(--muted); }
+
+  .private .wrap { padding-top: 72px; padding-bottom: 64px; }
+  .private p { max-width: 54ch; font-size: 1.0625rem; margin: 0 0 26px; }
+  .private .links { display: flex; gap: 24px; margin: 28px 0 0; }
+  .private .links a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .note { margin-top: 32px; }
+
+  @media (min-width: 800px) {
+    .hero .wrap { grid-template-columns: 1.25fr 1fr; align-items: center; padding-top: 56px; }
+    .hero .copy { padding-bottom: 56px; }
+    .hero .shot { height: 580px; }
+    .feature { grid-template-columns: 1.1fr 1fr; padding-top: 112px; padding-bottom: 112px; }
+    .plan { grid-template-columns: 1.15fr 1fr 1fr; align-items: center; padding-top: 104px; padding-bottom: 104px; }
+  }
 </style>
