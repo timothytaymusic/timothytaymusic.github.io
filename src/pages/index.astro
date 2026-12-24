@@ -5,7 +5,8 @@ import Phone from "../components/Phone.astro";
 <Base wide title="Timothy Tay" description="Small, practical apps for life in Singapore, by Timothy Tay. They keep your data on your device.">
   <div class="wrap">
     <section class="intro">
-      <h1>Hi, I'm Timothy. I build small, practical apps that keep your data on your device.</h1>
+      <h1>Hi, I'm Timothy.</h1>
+      <p class="tagline">I build small, practical apps that keep your data on your device.</p>
       <p>Say hello on <a href="https://www.linkedin.com/in/taylexuantimothy/" rel="me">LinkedIn</a>.</p>
     </section>
 
@@ -38,10 +39,14 @@ import Phone from "../components/Phone.astro";
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
   .intro { padding: 40px 0 48px; }
   h1 {
-    max-width: 21ch; margin: 0 0 20px; text-wrap: balance;
+    margin: 0 0 14px;
     font-size: clamp(2.1rem, 5.4vw, 3.5rem); line-height: 1.08; letter-spacing: -0.03em;
   }
   .intro p { margin: 0; font-size: 1.0625rem; }
+  .intro .tagline {
+    max-width: 26ch; margin: 0 0 24px; text-wrap: balance; font-weight: 600;
+    font-size: clamp(1.5rem, 3.6vw, 2.25rem); line-height: 1.2; letter-spacing: -0.02em;
+  }
   .intro a { text-decoration: underline; text-underline-offset: 3px; }
 
   #apps { display: grid; gap: 20px; scroll-margin-top: 20px; }
