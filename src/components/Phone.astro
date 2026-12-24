@@ -1,0 +1,26 @@
+---
+// An app screenshot in a plain phone frame, matching the visitor's light or dark setting.
+interface Props {
+  src: string; // path without the "-light.webp" / "-dark.webp" ending
+  alt: string;
+  eager?: boolean;
+}
+const { src, alt, eager = false } = Astro.props;
+---
+<picture class="phone">
+  <source srcset={`${src}-dark.webp`} media="(prefers-color-scheme: dark)" />
+  <img src={`${src}-light.webp`} alt={alt} width="786" height="1704" loading={eager ? "eager" : "lazy"} />
+</picture>
+
+<style>
+  .phone {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    padding: 8px;
+    border-radius: 44px;
+    background: #17191a;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 24px 48px -20px rgb(0 30 20 / 0.45);
+  }
+  img { display: block; width: 100%; height: auto; border-radius: 36px; }
+</style>

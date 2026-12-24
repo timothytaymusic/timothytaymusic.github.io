@@ -2,8 +2,10 @@
 interface Props {
   title: string;
   description?: string;
+  /** Let the page set its own section widths, for full-width bands */
+  wide?: boolean;
 }
-const { title, description = "Apps and side projects by Timothy Tay." } = Astro.props;
+const { title, description = "Apps and side projects by Timothy Tay.", wide = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -14,7 +16,7 @@ const { title, description = "Apps and side projects by Timothy Tay." } = Astro.
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.png" />
   </head>
-  <body>
+  <body class:list={{ wide }}>
     <header class="site">
       <a class="brand" href="/">Timothy Tay</a>
       <nav>
@@ -50,6 +52,8 @@ const { title, description = "Apps and side projects by Timothy Tay." } = Astro.
     font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   header.site, main, footer.site { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+  body.wide header.site, body.wide footer.site { max-width: 1080px; }
+  body.wide main { max-width: none; padding: 0; }
   header.site { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; padding-bottom: 24px; }
   header.site nav { display: flex; gap: 20px; }
   a { color: var(--accent); text-decoration: none; }
