@@ -1,21 +1,260 @@
 ---
 import Base from "../../../layouts/Base.astro";
+import Phone from "../../../components/Phone.astro";
+const screens = "/apps/hdb-home-tracker/screens";
+// The app draws a purchase as a block, one storey per stage. Top floor first, as in the app.
+const floors = [
+  { name: "Move in", text: "Budget the renovation and report defects before free repairs end." },
+  { name: "Keys", text: "See the last big payment and what to bring." },
+  { name: "Build", text: "Count down to completion and plan each room." },
+  { name: "Sign", text: "Know the downpayment, stamp duty and fees before the day." },
+  { name: "Book", text: "Go in with your picks in order, each with its cost." },
+  { name: "Find", text: "Compare launches, resale flats and your ballot chances." },
+  { name: "HFE letter", text: "Get it in time, and hear before it expires." },
+];
 ---
-<Base title="HDB Home Tracker" description="Plan and track buying an HDB home in Singapore.">
-  <h1>HDB Home Tracker</h1>
-  <p>
-    Plan and track buying an HDB home in Singapore. Your plan stays on your phone unless you share it: no account, no ads,
-    no tracking.
-  </p>
-  <p class="muted">Not released yet. Store links will appear here once it is out.</p>
+<Base
+  wide
+  title="HDB Home Tracker: plan your BTO or resale flat"
+  description="Track buying an HDB flat from HFE letter to keys. See what to do next, what you'll pay in CPF and cash, which grants fit you, and walk BTO flats in 3D. Coming to iPhone and Android."
+>
+  <link slot="head" rel="preload" href="/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin />
 
-  <h2>Help and policies</h2>
-  <ul>
-    <li><a href="/apps/hdb-home-tracker/support">Support</a></li>
-    <li><a href="/apps/hdb-home-tracker/privacy">Privacy Policy</a></li>
-  </ul>
-  <p class="muted">
-    HDB Home Tracker is an independent app. It is not affiliated with HDB, the CPF Board or any government agency. Its figures
-    are estimates for planning.
+  <section class="hero">
+    <div class="wrap">
+      <div class="copy">
+        <p class="name">HDB Home Tracker</p>
+        <h1>Your new flat, one floor at a time</h1>
+        <p class="lead">
+          From HFE letter to moving in, see what to do next, when it's due and what you'll pay. For BTO, Sale of Balance
+          and resale buyers.
+        </p>
+        <p class="soon">Coming soon to iPhone and Android</p>
+      </div>
+      <div class="shot">
+        <Phone eager src={`${screens}/home`} alt="Home screen: block 429A drawn as seven storeys. Four are painted and done, and Build is lit in coral with 30 months until completion." />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap feature">
+    <div class="copy">
+      <h2>See every payment before it's due</h2>
+      <p>
+        Start with the number that matters: the most cash you'll need at once, and whether your savings cover it. Below it,
+        every payment by date, split into CPF and cash.
+      </p>
+      <p>Switch between an HDB and a bank loan, or change who pays what, and it's all worked out again.</p>
+    </div>
+    <div class="shot">
+      <Phone src={`${screens}/money`} alt="Money screen: $18,500 is the most cash needed at once, covered by $70,000 in savings, above payments for booking, signing, keys and every month." />
+    </div>
+  </section>
+
+  <section class="sky">
+    <div class="wrap">
+      <div class="copy">
+        <h2>Walk the flat before you book it</h2>
+        <p>
+          Stand in the living room at 5 pm in December and see where the sun lands. All seven November 2026 BTO projects are
+          in, plus Sembawang Portico from June 2026.
+        </p>
+      </div>
+      <div class="trio">
+        <figure>
+          <Phone src={`${screens}/inside`} alt="A 4-room flat in 3D: afternoon sun across the living room floor, with the next block outside the window." />
+          <figcaption><strong>Step inside</strong> Change the hour, month and weather in any room.</figcaption>
+        </figure>
+        <figure>
+          <Phone src={`${screens}/block`} alt="The whole project in 3D, with the chosen flat in coral and the sun's path in yellow." />
+          <figcaption><strong>See what's around it</strong> Nearby blocks, roads and parks, from map data.</figcaption>
+        </figure>
+        <figure>
+          <Phone src={`${screens}/compare`} alt="A list of 4-room flats on the 10th floor, sorted by least afternoon sun, with facing, rain and view for each." />
+          <figcaption><strong>Compare every stack</strong> Sort by afternoon sun, rain or view, then save your picks.</figcaption>
+        </figure>
+      </div>
+      <p class="small">Sun, rain and views are our own estimates. Most layouts are HDB's for a similar flat, so check yours on the HDB Flat Portal. Surroundings: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Overture Maps, HDB and LTA.</p>
+    </div>
+  </section>
+
+  <section class="wrap feature flip">
+    <div class="copy">
+      <h2>Find the grants and schemes that fit you</h2>
+      <p>
+        Tell the app who's buying: a couple, a single, a family with parents, seniors. It shows the flats you can buy, the
+        grants you may get and your ballot chances.
+      </p>
+      <p>Your HFE letter always has the final figure.</p>
+    </div>
+    <div class="shot">
+      <Phone src={`${screens}/schemes`} alt="Schemes screen: Public Scheme, about $65,000 in grants and 3 ballot chances." />
+    </div>
+  </section>
+
+  <section class="butter">
+    <div class="wrap duo">
+      <div class="copy">
+        <h2>Know what moving in will cost</h2>
+        <p>
+          Add quotes, furniture and appliances, and see them against the cash you'll have left after the keys. Then place each
+          piece on the floor plan to check that it fits.
+        </p>
+      </div>
+      <Phone src={`${screens}/move-in`} alt="Move-in budget screen: $44,033 still to pay, with the design fee and each renovation cost listed." />
+      <Phone src={`${screens}/plan`} alt="Floor plan of a 4-room flat with furniture that can be dragged, turned and resized." />
+    </div>
+  </section>
+
+  <section class="wrap climb">
+    <div class="copy">
+      <h2>Seven floors from HFE letter to home</h2>
+      <p>
+        Each stage is a storey of your block. Finish one and it gets painted. This is the BTO climb; resale has its own, from
+        Option to Purchase to completion.
+      </p>
+    </div>
+    <ol reversed>
+      {floors.map((f, i) => (
+        <li>
+          <b aria-hidden="true">{floors.length - i}</b>
+          <strong>{f.name}</strong>
+          <span>{f.text}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap more">
+    <h2>Also in the app</h2>
+    <dl>
+      <div><dt>Deadline reminders</dt><dd>Hear before your HFE letter, OTP or stamp duty date runs out.</dd></div>
+      <div><dt>Share with your household</dt><dd>Send your plan with a one-time code. Income and CPF stay out unless you add them.</dd></div>
+      <div><dt>Resale price check</dt><dd>Hold an asking price up against the past year's sales.</dd></div>
+      <div><dt>BTO launches</dt><dd>Projects by launch, marked Standard, Plus or Prime.</dd></div>
+      <div><dt>Side-by-side costs</dt><dd>Still deciding? Compare cash and monthly payments across flats.</dd></div>
+      <div><dt>Calendar export</dt><dd>Put your key dates in the calendar you already use.</dd></div>
+    </dl>
+  </section>
+
+  <section class="private">
+    <div class="wrap">
+      <h2>Your plan stays on your phone</h2>
+      <p>
+        It leaves only if you share it. No account, no ads, no tracking.
+      </p>
+      <p class="links">
+        <a href="/apps/hdb-home-tracker/privacy">Privacy Policy</a>
+        <a href="/apps/hdb-home-tracker/support">Support</a>
+      </p>
+    </div>
+  </section>
+
+  <p class="wrap muted note">
+    Screenshots use a made-up household. HDB Home Tracker is an independent app. It is not affiliated with HDB, the CPF Board
+    or any government agency. Its figures are estimates for planning.
   </p>
 </Base>
+
+<style>
+  @font-face {
+    font-family: "Barlow Condensed";
+    src: url("/fonts/barlow-condensed-800.woff2") format("woff2");
+    font-weight: 800;
+    font-display: swap;
+  }
+  /* The app's Block Paint colours. Paint and the ink on it stay the same in dark mode. */
+  .hero, .sky, .butter, .climb, .private {
+    --coral: #e35f42; --butter: #f2c14e; --sky: #6faedb; --leaf: #5fa97f; --paint-ink: #1f2328;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+  h1, h2 { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800; text-wrap: balance; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(2.4rem, 5.4vw, 3.6rem); line-height: 1; margin: 0 0 18px; }
+  .copy p { max-width: 46ch; font-size: 1.0625rem; margin: 0 0 14px; text-wrap: pretty; }
+
+  .hero { background: var(--coral); overflow: hidden; }
+  .hero p, .sky, .sky p, .butter, .butter p { color: var(--paint-ink); }
+  .hero .wrap { display: grid; gap: 40px; padding-top: 40px; }
+  /* White on coral only at display size, as in the app */
+  .hero h1 { color: #fff; font-size: clamp(3.6rem, 10vw, 6rem); line-height: 0.94; margin: 0 0 22px; }
+  .hero .name { font-weight: 600; margin-bottom: 14px; }
+  .hero .lead { font-size: 1.1875rem; margin-bottom: 24px; }
+  .hero .soon {
+    display: inline-block; margin: 0; padding: 12px 18px; border-radius: 8px;
+    background: var(--paint-ink); color: #fff; font-weight: 600; font-size: 1rem;
+  }
+  /* The phone runs off the bottom edge of the hero */
+  .hero .shot { height: 440px; }
+
+  .shot { display: flex; justify-content: center; }
+  .feature { display: grid; gap: 36px; align-items: center; padding-top: 80px; padding-bottom: 80px; }
+
+  .sky { background: var(--sky); }
+  .sky .wrap { padding-top: 80px; padding-bottom: 64px; }
+  .trio { display: grid; gap: 44px; justify-items: center; margin-top: 44px; }
+  figure { margin: 0; width: 100%; max-width: 300px; }
+  figcaption { margin-top: 18px; }
+  figcaption strong { display: block; }
+  .sky .small { max-width: 70ch; margin: 44px 0 0; font-size: 0.9rem; }
+
+  .sky .small a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+  .butter { background: var(--butter); }
+  .duo { display: grid; gap: 40px; justify-items: center; padding-top: 80px; padding-bottom: 80px; }
+  .duo .copy { justify-self: start; }
+
+  .climb { display: grid; gap: 36px; padding-top: 88px; padding-bottom: 88px; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  li {
+    display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: baseline;
+    padding: 14px 18px; border-radius: 8px; background: var(--paint); color: var(--paint-ink);
+  }
+  li b { font: 800 1.75rem/1 "Barlow Condensed", "Arial Narrow", sans-serif; }
+  li strong { font-size: 1.0625rem; }
+  li span { grid-column: 2; }
+  li:nth-child(3n + 1) { --paint: var(--butter); }
+  li:nth-child(3n + 2) { --paint: var(--sky); }
+  li:nth-child(3n) { --paint: var(--leaf); }
+
+  .more { padding-bottom: 88px; }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 40px; margin: 12px 0 0; }
+  dl div { padding: 18px 0; border-top: 1px solid var(--line); }
+  dt { font-weight: 600; }
+  dd { margin: 2px 0 0; color: var(--muted); }
+
+  .private { background: var(--paint-ink); color: #fff; }
+  .private .wrap { padding-top: 72px; padding-bottom: 64px; }
+  .private p { color: #d9dadb; max-width: 54ch; font-size: 1.0625rem; margin: 0; }
+  .private .links { display: flex; gap: 24px; margin-top: 26px; }
+  .private .links a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .private .links a:focus-visible { outline: 3px solid var(--butter); outline-offset: 3px; }
+  .note { margin-top: 32px; }
+
+  /* Storeys get their paint, left to right, as the block scrolls into view */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      li {
+        background: linear-gradient(var(--paint), var(--paint)) no-repeat 0 / 100% 100% color-mix(in srgb, var(--paint) 35%, #e7e4e0);
+        animation: paint linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 32%;
+      }
+    }
+  }
+  @keyframes paint { from { background-size: 0% 100%; } }
+
+  @media (min-width: 800px) {
+    .hero .wrap { grid-template-columns: 1.35fr 1fr; align-items: center; padding-top: 48px; }
+    .hero .copy { padding-bottom: 56px; }
+    .hero .shot { height: 590px; }
+    .feature { grid-template-columns: 1.1fr 1fr; padding-top: 112px; padding-bottom: 112px; }
+    .flip { grid-template-columns: 1fr 1.1fr; }
+    .flip .copy { order: 2; }
+    .sky .wrap { padding-top: 104px; padding-bottom: 80px; }
+    .trio { grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; }
+    .duo { grid-template-columns: 1.15fr 1fr 1fr; align-items: center; gap: 32px; padding-top: 104px; padding-bottom: 104px; }
+    .climb { grid-template-columns: 1fr 1.5fr; gap: 56px; padding-top: 112px; padding-bottom: 112px; }
+    li { grid-template-columns: 34px 110px 1fr; }
+    li span { grid-column: 3; }
+  }
+</style>
