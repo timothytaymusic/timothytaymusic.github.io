@@ -1,40 +1,71 @@
 ---
 import Base from "../layouts/Base.astro";
+import Phone from "../components/Phone.astro";
 ---
-<Base title="Timothy Tay">
-  <h1>Hi, I'm Timothy.</h1>
-  <p>
-    I build small, practical apps that keep your data on your device. This is where they live, along with their privacy
-    and support pages.
-  </p>
-  <p>
-    Say hello on <a href="https://www.linkedin.com/in/taylexuantimothy/" rel="me">LinkedIn</a>.
-  </p>
+<Base wide title="Timothy Tay" description="Small, practical apps for life in Singapore, by Timothy Tay. They keep your data on your device.">
+  <div class="wrap">
+    <section class="intro">
+      <h1>Hi, I'm Timothy. I build small, practical apps that keep your data on your device.</h1>
+      <p>Say hello on <a href="https://www.linkedin.com/in/taylexuantimothy/" rel="me">LinkedIn</a>.</p>
+    </section>
 
-  <h2 id="apps">Apps</h2>
-  <a class="app" href="/apps/sg-tax-tracker/">
-    <img src="/apps/sg-tax-tracker/icon.png" alt="" width="64" height="64" />
-    <div>
-      <strong>SG Tax Tracker</strong>
-      <span class="muted">Singapore income tax and reliefs, worked out on your iPhone. On the App Store.</span>
-    </div>
-  </a>
-  <a class="app" href="/apps/hdb-home-tracker/">
-    <div>
-      <strong>HDB Home Tracker</strong>
-      <span class="muted">What to do next, what you’ll pay and which flat to pick, from HFE letter to keys. Coming soon.</span>
-    </div>
-  </a>
+    <section id="apps" aria-label="Apps">
+      <a class="app tax" href="/apps/sg-tax-tracker/">
+        <div class="copy">
+          <h2>SG Tax Tracker</h2>
+          <p>Your Singapore income tax and reliefs, worked out before the bill comes.</p>
+          <p class="status">Free on the App Store for iPhone</p>
+        </div>
+        <div class="shot">
+          <Phone eager src="/apps/sg-tax-tracker/screens/summary" alt="Summary screen: tax payable for the year, and what top-ups could save." />
+        </div>
+      </a>
+      <a class="app hdb" href="/apps/hdb-home-tracker/">
+        <div class="copy">
+          <h2>HDB Home Tracker</h2>
+          <p>What to do next, what you'll pay and which flat to pick, from HFE letter to keys.</p>
+          <p class="status">Coming soon to iPhone and Android</p>
+        </div>
+        <div class="shot">
+          <Phone eager src="/apps/hdb-home-tracker/screens/home" alt="Home screen: a flat purchase drawn as a painted block, one storey per stage." />
+        </div>
+      </a>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .app {
-    display: flex; gap: 16px; align-items: center;
-    padding: 16px; border: 1px solid var(--line); border-radius: 16px;
-    color: var(--ink);
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .intro { padding: 40px 0 48px; }
+  h1 {
+    max-width: 21ch; margin: 0 0 20px; text-wrap: balance;
+    font-size: clamp(2.1rem, 5.4vw, 3.5rem); line-height: 1.08; letter-spacing: -0.03em;
   }
-  .app + .app { margin-top: 12px; }
-  .app:hover { text-decoration: none; border-color: var(--accent); }
-  .app img { border-radius: 14px; flex: none; }
-  .app div { display: flex; flex-direction: column; }
+  .intro p { margin: 0; font-size: 1.0625rem; }
+  .intro a { text-decoration: underline; text-underline-offset: 3px; }
+
+  #apps { display: grid; gap: 20px; scroll-margin-top: 20px; }
+  .app { display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border-radius: 24px; }
+  .app:hover { text-decoration: none; }
+  .app:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .copy { padding: 32px 28px 0; }
+  .copy h2 { margin: 0 0 10px; font-size: clamp(1.75rem, 3.4vw, 2.25rem); line-height: 1.1; letter-spacing: -0.025em; }
+  .copy p { max-width: 36ch; margin: 0 0 10px; font-size: 1.0625rem; color: inherit; text-wrap: pretty; }
+  .copy .status { font-weight: 600; }
+  /* Each app's own colours, the same in light and dark */
+  .hdb { background: #e35f42; color: #1f2328; }
+  .tax { background: #04432f; color: #fff; }
+
+  /* The phone runs off the bottom of its panel, and rises a little on hover */
+  .shot { display: flex; justify-content: center; height: 380px; padding: 28px 20px 0; }
+  .shot :global(.phone) { align-self: flex-start; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .app:hover :global(.phone) { transform: translateY(-10px); }
+  }
+  @media (min-width: 760px) {
+    .intro { padding: 64px 0 72px; }
+    #apps { grid-template-columns: 1fr 1fr; }
+    .copy { padding: 40px 40px 0; }
+    .shot { height: 460px; padding-top: 36px; }
+  }
 </style>
