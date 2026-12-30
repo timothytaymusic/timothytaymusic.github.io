@@ -1,3 +1,6 @@
+// Not used for the current screens, which are cropped from the iPhone screenshots in the app's own repo (30 Dec 2026).
+// It writes -light/-dark pairs from the web export; Phone.astro now reads one .webp per screen.
+//
 // Captures the SG Tax Tracker screenshots used on /apps/sg-tax-tracker/.
 // They are the app's own screens (its Expo web export) with made-up figures.
 //
