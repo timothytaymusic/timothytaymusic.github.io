@@ -3,13 +3,13 @@ import Base from "../../../layouts/Base.astro";
 import Phone from "../../../components/Phone.astro";
 const store = "https://apps.apple.com/sg/app/id6845372264";
 const screens = "/apps/sg-tax-tracker/screens";
-// Bar heights for the hero artwork, taken from the app icon's tax bands
+// Bar heights for the hero artwork: rising tax bands
 const bars = [22, 30, 26, 38, 34, 46, 42, 55, 50, 63, 58, 72];
 ---
 <Base
   wide
   title="SG Tax Tracker: Singapore income tax and reliefs on iPhone"
-  description="Work out your Singapore income tax for YA2026 and YA2027, find the reliefs you qualify for, and see what an SRS or CPF top-up would save. Free, and private to your iPhone."
+  description="Work out your Singapore income tax for YA2026 and YA2027, look ahead to YA2028, find the reliefs you qualify for, and see what an SRS or CPF top-up would save. Free, and private to your iPhone."
 >
   <section class="hero">
     <div class="bars" aria-hidden="true">{bars.map((h) => <i style={`height:${h}%`} />)}</div>
@@ -26,7 +26,7 @@ const bars = [22, 30, 26, 38, 34, 46, 42, 55, 50, 63, 58, 72];
         <p class="fine">Free. For iPhone with iOS 26 or later.</p>
       </div>
       <div class="shot">
-        <Phone eager src={`${screens}/summary`} alt="Summary screen: tax payable of $4,684 for YA2027, a 3.8% effective rate, and up to $1,593 to save with year-end top-ups." />
+        <Phone eager src={`${screens}/summary`} alt="Summary screen: $4,684 tax to pay for YA2028, a 3.7% effective rate, and a bar showing $34,400 of reliefs." />
       </div>
     </div>
   </section>
@@ -35,52 +35,43 @@ const bars = [22, 30, 26, 38, 34, 46, 42, 55, 50, 63, 58, 72];
     <div class="copy">
       <h2>Find every relief</h2>
       <p>
-        Answer short yes/no questions on parents, children, NSman, SRS, CPF top-ups, donations and more. The total
-        updates as you go, and CPF and Earned Income Relief are filled in for you.
+        See every relief in one list, with the ones that could save you the most first: SRS, CPF top-ups, parents,
+        children, NSman, donations and more. CPF and Earned Income Relief are filled in for you.
       </p>
       <p>Have last year's Notice of Assessment? Scan it to pre-fill the reliefs you already get.</p>
     </div>
     <div class="shot">
-      <Phone src={`${screens}/reliefs`} alt="Reliefs screen: $1,035 saved by reliefs so far, above yes/no questions about SRS and CPF top-ups." />
+      <Phone src={`${screens}/reliefs`} alt="Reliefs screen: reliefs save $4,166 so far, above a list of more to claim. SRS comes first and saves $1,593." />
     </div>
   </section>
 
   <section class="tint">
-    <div class="wrap plan">
+    <div class="wrap feature">
       <div class="copy">
         <h2>See what to put away, and when to stop</h2>
         <p>
           A dollar into SRS or CPF saves the most while it comes off your highest tax band. After that, each dollar saves
           less. The app finds that point for you.
         </p>
+        <p>Have a bill in mind? Tax Target Advisor takes the figure you want and shows the ways to get there.</p>
       </div>
-      <figure>
-        <Phone src={`${screens}/plan`} alt="Plan screen: putting $11,600 into SRS brings tax down from $4,684 to $3,350, saving $1,334." />
-        <figcaption>
-          <strong>Smart suggestion</strong>
-          The top-up that takes you to the bottom of your current tax band.
-        </figcaption>
-      </figure>
-      <figure>
-        <Phone src={`${screens}/advisor`} alt="Tax Target Advisor screen: a target of $3,500 tax, the $1,184 reduction needed, and the first way to reach it." />
-        <figcaption>
-          <strong>Tax Target Advisor</strong>
-          Name the bill you want and see the ways to get there.
-        </figcaption>
-      </figure>
+      <div class="shot">
+        <Phone src={`${screens}/plan`} alt="Plan screen: save $1,334 by putting $11,600 into SRS, which brings income down to the bottom of the 11.5% tax band." />
+      </div>
     </div>
   </section>
 
   <section class="wrap feature">
     <div class="copy">
-      <h2>Check the bill when it arrives</h2>
+      <h2>Scan it in, then check the bill</h2>
+      <p>Fill in your income from a payslip, IR8A or last year's notice. It is read on your iPhone and never uploaded.</p>
       <p>
-        Scan your Notice of Assessment or type in the figure. The app shows how far it is from your own estimate, which
-        reliefs may be missing, and the last day to ask for a change.
+        When IRAS sends your Notice of Assessment, scan it or type in the figure. The app shows how far it
+        is from your own estimate, which reliefs may be missing, and the last day to ask for a change.
       </p>
     </div>
     <div class="shot">
-      <Phone src={`${screens}/bill`} alt="Check my tax bill screen: IRAS bills $1,035 more than the app, the last day to amend is 3 June 2026, and Parent Relief may be missing." />
+      <Phone src={`${screens}/income`} alt="Income screen: a button to scan a payslip, IR8A or NOA, above $126,000 of income and $20,400 of CPF." />
     </div>
   </section>
 
@@ -92,7 +83,7 @@ const bars = [22, 30, 26, 38, 34, 46, 42, 55, 50, 63, 58, 72];
       <div><dt>SRS round trip</dt><dd>Tax saved now, next to the tax when you withdraw.</dd></div>
       <div><dt>Future us</dt><dd>Getting married? See who should claim which relief.</dd></div>
       <div><dt>Filing-day sheet</dt><dd>Your figures on one PDF for when you file.</dd></div>
-      <div><dt>YA2026 and YA2027</dt><dd>Switch years and every screen follows. YA2027 is indicative until Budget 2027.</dd></div>
+      <div><dt>YA2026 to YA2028</dt><dd>Each year keeps its own figures. YA2027 is indicative until Budget 2027, and YA2028 is provisional.</dd></div>
     </dl>
   </section>
 
@@ -125,33 +116,30 @@ const bars = [22, 30, 26, 38, 34, 46, 42, 55, 50, 63, 58, 72];
 
   .button {
     display: inline-block; padding: 14px 26px; border-radius: 999px;
-    background: #fff; color: #04432f; font-weight: 600;
+    background: #fff; color: #3b2fe0; font-weight: 600;
   }
-  .button:hover { background: #d5f5e6; text-decoration: none; }
-  .button:focus-visible, .private a:focus-visible { outline: 3px solid #6ee7b7; outline-offset: 3px; }
+  .button:hover { background: #c8f04b; color: #0f0e2b; text-decoration: none; }
+  .button:focus-visible, .private a:focus-visible { outline: 3px solid #c8f04b; outline-offset: 3px; }
 
-  .hero, .private { background: #04432f; color: #fff; }
-  .hero p, .private p { color: #d3ebe0; }
+  .hero, .private { background: #3b2fe0; color: #fff; }
+  .hero p, .private p { color: #dedbff; }
   .hero { position: relative; overflow: hidden; }
   .hero .wrap { position: relative; display: grid; gap: 40px; padding-top: 48px; }
   .hero h1 { font-size: clamp(2.4rem, 6vw, 3.9rem); line-height: 1.04; margin: 0 0 18px; }
-  .icon { display: block; border-radius: 17px; }
+  /* The icon is the same cobalt as the hero, so a thin ring keeps its edge */
+  .icon { display: block; width: 72px; height: 72px; border-radius: 17px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.28); }
   .hero .name { margin: 14px 0 22px; font-weight: 600; color: #fff; }
   .hero .lead { font-size: 1.1875rem; margin-bottom: 26px; }
   .hero .fine { font-size: 0.9rem; margin: 14px 0 0; }
   /* The phone runs off the bottom edge of the hero */
   .hero .shot { height: 440px; }
   .bars { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 1.4%; }
-  .bars i { flex: 1; border-radius: 14px 14px 0 0; background: #0b7a56; opacity: 0.32; }
+  .bars i { flex: 1; border-radius: 14px 14px 0 0; background: #fff; opacity: 0.08; }
 
   .shot { display: flex; justify-content: center; }
   .feature { display: grid; gap: 36px; align-items: center; padding-top: 80px; padding-bottom: 80px; }
 
   .tint { background: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
-  .plan { display: grid; gap: 44px; padding-top: 80px; padding-bottom: 80px; }
-  figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
-  figcaption { max-width: 300px; margin-top: 20px; color: var(--muted); }
-  figcaption strong { display: block; color: var(--ink); }
 
   .more { padding-top: 16px; padding-bottom: 88px; }
   dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 40px; margin: 12px 0 0; }
@@ -170,6 +158,5 @@ const bars = [22, 30, 26, 38, 34, 46, 42, 55, 50, 63, 58, 72];
     .hero .copy { padding-bottom: 56px; }
     .hero .shot { height: 580px; }
     .feature { grid-template-columns: 1.1fr 1fr; padding-top: 112px; padding-bottom: 112px; }
-    .plan { grid-template-columns: 1.15fr 1fr 1fr; align-items: center; padding-top: 104px; padding-bottom: 104px; }
   }
 </style>
